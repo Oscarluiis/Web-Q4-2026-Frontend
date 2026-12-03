@@ -3,7 +3,6 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { TaskDto, TaskItem } from '../models/task.model';
 import { AuthService } from './auth.service';
-import { LoginResponse } from '../models/user.model';
 
 @Injectable({
   providedIn: 'root',
