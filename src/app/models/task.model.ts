@@ -10,5 +10,5 @@ export interface TaskItem{
 export interface TaskDto {
   title: string;
   description: string;
-  prority: string;
+  priority: string;
 }
