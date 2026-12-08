@@ -20,7 +20,7 @@ import { TaskService } from '../../services/task.service';
     MatSelectModule
   ],
   templateUrl: './task.html',
-  styleUrl: './task.scss',
+  styleUrl: './task.css',
 })
 export class TaskComponent implements OnInit {
   tasks: TaskItem[] = [];
