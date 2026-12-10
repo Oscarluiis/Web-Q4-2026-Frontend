@@ -1,10 +1,65 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Title</title>
-</head>
-<body>
+<div class="tasks-container">
+  <div class="header">
+    <h1>Mis tareas</h1>
+      <button mat-raised-button color="warn" (click)="onLogout()">
+        Cerrar Sesión
+      </button>
+  </div>
 
-</body>
-</html>
+  <mat-card class="form-card">
+    <mat-card-header>
+      Nueva Tarea
+    </mat-card-header>
+
+    <mat-card-content>
+      <mat-form-field appearance="outline">
+        <mat-label>Titulo</mat-label>
+        <input matInput type="text" [(ngModel)]="title" placeholder="Por hacer...">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Descripcion</mat-label>
+        <textarea matInput rows="3" [(ngModel)]="description"></textarea>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Prioridad</mat-label>
+        <mat-select [(ngModel)]="priority">
+          <mat-option value="alta">Alta</mat-option>
+          <mat-option value="media">Media</mat-option>
+          <mat-option value="baja">Baja</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      @if (errorMessage) {
+        <p class="error"> {{ errorMessage }} </p>
+      }
+    </mat-card-content>
+
+
+    <mat-card-actions>
+      <button mat-raised-button color="primary" (click)="onCreate()" [disabled]="isLoading">
+        {{ isLoading ? 'Guardando...' : 'Crear Tarea' }}
+      </button>
+    </mat-card-actions>
+  </mat-card>
+
+  @if(tasks.length === 0){
+    <p class="empty">Aun no tienes tareas. Crea una.</p>
+  }
+
+  @for (task of tasks; track task.id){
+    <mat-card class="task-card">
+      <mat-card-content>
+        <div class="task-header">
+          <h3> {{ task.title }}  </h3>
+          <span class="priority" [class]="'priority ' + task.priority">
+            {{ task.priority }}
+          </span>
+        </div>
+        <p> {{ task.description }} </p>
+        <small> {{ task.createdAt | date:'short' }}</small>
+      </mat-card-content>
+    </mat-card>
+  }
+</div>

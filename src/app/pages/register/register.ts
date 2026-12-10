@@ -13,7 +13,7 @@ import { AuthService } from '../../services/auth.service';
     FormsModule, MatInputModule, MatButtonModule, MatCardModule, RouterLink
   ],
   templateUrl:'./register.html',
-  styleUrl:'./register.scss'
+  styleUrl:'./register.css'
 })
 
 export class RegisterComponent{

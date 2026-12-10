@@ -8,21 +8,16 @@ import { MatSelectModule } from '@angular/material/select';
 import { TaskItem } from '../../models/task.model';
 import { AuthService } from '../../services/auth.service';
 import { TaskService } from '../../services/task.service';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-task',
   standalone: true,
-  imports: [
-    FormsModule,
-    MatInputModule,
-    MatButtonModule,
-    MatCardModule,
-    MatSelectModule
-  ],
+  imports: [FormsModule, MatInputModule, MatButtonModule, MatCardModule, MatSelectModule, DatePipe],
   templateUrl: './task.html',
   styleUrl: './task.css',
 })
-export class TaskComponent implements OnInit {
+export class TasksComponent implements OnInit {
   tasks: TaskItem[] = [];
 
   title: string = '';
@@ -36,7 +31,7 @@ export class TaskComponent implements OnInit {
     private router: Router,
     private taskService: TaskService,
     private authService: AuthService,
-    ) { }
+  ) {}
 
   ngOnInit() {
     this.loadTask();
@@ -47,14 +42,14 @@ export class TaskComponent implements OnInit {
       next: (data) => {
         this.tasks = data;
       },
-      error: (error) => {
+      error: () => {
         this.errorMessage = 'No se puedieron cargar las tareas.';
-      }
+      },
     });
   }
 
   onCreate(): void {
-    if(!this.title.trim()){
+    if (!this.title.trim()) {
       this.errorMessage = 'El titulo no puede estar vacio';
       return;
     }
@@ -62,22 +57,24 @@ export class TaskComponent implements OnInit {
     this.isLoading = true;
     this.errorMessage = '';
 
-    this.taskService.create({
-      title: this.title,
-      description: this.description,
-      priority: this.priority
-    }).subscribe({
-      next: (newTask) => {
-        this.tasks = [...this.tasks, newTask];
-        this.title = '';
-        this.description = '';
-        this.priority = '';
-      },
-      error: (error) => {
-        this.errorMessage = 'No se pudoo crear la tarea.';
-        this.isLoading = false;
-      }
-    });
+    this.taskService
+      .create({
+        title: this.title,
+        description: this.description,
+        priority: this.priority,
+      })
+      .subscribe({
+        next: (newTask) => {
+          this.tasks = [...this.tasks, newTask];
+          this.title = '';
+          this.description = '';
+          this.priority = '';
+        },
+        error: () => {
+          this.errorMessage = 'No se pudoo crear la tarea.';
+          this.isLoading = false;
+        },
+      });
   }
   onLogout(): void {
     this.authService.logout();
