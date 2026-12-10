@@ -15,7 +15,7 @@ export class AuthService {
 
   // POST /api/Auth/register
   register(fullName: string, email: string, password: string): Observable<RegisterResponse> {
-    return this.http.post<RegisterResponse>(`{this.apiUrl}/register`, {
+    return this.http.post<RegisterResponse>(`${this.apiUrl}/register`, {
       fullName,
       email,
       password,
@@ -24,7 +24,7 @@ export class AuthService {
 
   // POST /api/Auth/Login
   login(email: string, password: string) : Observable<LoginResponse>{
-    return this.http.post<LoginResponse>(`{this.apiUrl}/login`, {
+    return this.http.post<LoginResponse>(`${this.apiUrl}/login`, {
       email,
       password,
     });

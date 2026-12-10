@@ -33,7 +33,7 @@ export class LoginComponent {
     this.authService.login(this.email, this.password).subscribe({
       next: (response) => {
         this.authService.saveToken(response.token);
-        this.router.navigate(['/task']);
+        this.router.navigate(['/tasks']);
       },
       error: () => {
         this.errorMessage = 'Credenciales Invalidas. Intenta de nuevo';
