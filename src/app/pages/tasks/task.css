@@ -1,0 +1,66 @@
+.tasks-container{
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.form-card{
+  margin-bottom: 30px;
+  padding: 10px;
+}
+
+mat-form-field{
+  width: 100%;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.error{
+  color: red;
+  font-size: 14px;
+}
+
+.empty{
+  color: gray;
+  text-align: center;
+}
+
+
+.task-card{
+  margin-bottom: 15px;
+}
+
+.task-header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.priority{
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.alta{
+  background-color: #ffcdd2;
+  color: #b71c1c;
+}
+
+.media{
+  background-color: #fff9c4;
+  color: #f57f17
+}
+
+.baja{
+  background-color: #c8e6c9;
+  color: #1b5e20
+}
